@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-outfit bg-bluebg text-navy;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  /* Star Rating */
+  .star-btn {
+    @apply transition-all duration-200 cursor-pointer;
+  }
+  .star-btn:hover {
+    @apply scale-110;
+  }
+
+  /* Radio Pill */
+  .radio-pill input[type="radio"] {
+    @apply sr-only;
+  }
+  .radio-pill label {
+    @apply cursor-pointer px-4 py-2 rounded-full border-2 border-gray-200 text-sm font-medium transition-all duration-200 select-none;
+  }
+  .radio-pill input[type="radio"]:checked + label {
+    @apply border-cyan-accent bg-cyan-accent text-white;
+  }
+  .radio-pill label:hover {
+    @apply border-cyan-accent text-cyan-accent;
+  }
+
+  /* Checkbox Attraction — flat pill style */
+  .attraction-check input[type="checkbox"] {
+    @apply sr-only;
+  }
+  .attraction-check label {
+    @apply cursor-pointer flex items-center justify-center px-3 py-2.5 rounded-lg border border-gray-200 text-xs font-outfit font-medium text-navy/60 transition-all duration-200 select-none text-center w-full;
+  }
+  .attraction-check input[type="checkbox"]:checked + label {
+    @apply border-cyan-accent bg-cyan-accent/10 text-navy font-semibold;
+  }
+  .attraction-check label:hover {
+    @apply border-gray-300 text-navy/80;
+  }
+
+  /* Form Input */
+  .form-input {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white font-outfit text-navy text-sm transition-all duration-200 outline-none;
+  }
+  .form-input:focus {
+    @apply border-cyan-accent ring-2 ring-cyan-accent/20;
+  }
+  .form-input.error {
+    @apply border-red-400 ring-2 ring-red-200;
+  }
+
+  /* Section Card */
+  .section-card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8;
+  }
+
+  /* Rating Card */
+  .rating-card {
+    @apply bg-bluebg rounded-xl p-5 border border-gray-100;
+  }
+
+  /* Submit Button */
+  .submit-btn {
+    @apply w-full py-4 rounded-2xl font-outfit font-semibold text-lg text-white transition-all duration-300 relative overflow-hidden;
+    background: linear-gradient(135deg, #0ea5c9 0%, #06182e 100%);
+  }
+  .submit-btn:hover {
+    @apply shadow-xl scale-[1.01];
+    background: linear-gradient(135deg, #22d3ee 0%, #0a2444 100%);
+  }
+  .submit-btn:active {
+    @apply scale-[0.99];
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-cyan-accent/50 rounded-full;
+}
